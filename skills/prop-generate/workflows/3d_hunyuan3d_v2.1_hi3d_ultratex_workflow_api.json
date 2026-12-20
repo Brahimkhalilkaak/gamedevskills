@@ -1,0 +1,763 @@
+{
+  "2": {
+    "inputs": {
+      "image": "ref.jpg"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "10": {
+    "inputs": {
+      "filename_prefix": "3d/hunyuan3d_hi3d_ultratex",
+      "image": "",
+      "mesh": [
+        "82",
+        0
+      ]
+    },
+    "class_type": "SaveGLB",
+    "_meta": {
+      "title": "Save 3D Model"
+    }
+  },
+  "19:1": {
+    "inputs": {
+      "ckpt_name": "hunyuan_3d_v2.1.safetensors"
+    },
+    "class_type": "ImageOnlyCheckpointLoader",
+    "_meta": {
+      "title": "Load Hunyuan3D v2.1 Checkpoint"
+    }
+  },
+  "19:3": {
+    "inputs": {
+      "shift": 1,
+      "sampling": "flow",
+      "model": [
+        "19:1",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "ModelSamplingAuraFlow"
+    }
+  },
+  "19:4": {
+    "inputs": {
+      "resolution": 4096,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentHunyuan3Dv2",
+    "_meta": {
+      "title": "Empty Hunyuan 3D v2 Latent"
+    }
+  },
+  "19:6": {
+    "inputs": {
+      "clip_vision_output": [
+        "19:13",
+        0
+      ]
+    },
+    "class_type": "Hunyuan3Dv2Conditioning",
+    "_meta": {
+      "title": "Hunyuan3Dv2Conditioning"
+    }
+  },
+  "19:7": {
+    "inputs": {
+      "seed": 281008868994114,
+      "steps": 30,
+      "cfg": 5,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1,
+      "model": [
+        "19:3",
+        0
+      ],
+      "positive": [
+        "19:6",
+        0
+      ],
+      "negative": [
+        "19:6",
+        1
+      ],
+      "latent_image": [
+        "19:4",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler (Hunyuan3D Shape)"
+    }
+  },
+  "19:8": {
+    "inputs": {
+      "num_chunks": 8000,
+      "octree_resolution": 384,
+      "samples": [
+        "19:7",
+        0
+      ],
+      "vae": [
+        "19:1",
+        2
+      ]
+    },
+    "class_type": "VAEDecodeHunyuan3D",
+    "_meta": {
+      "title": "Hunyuan 3D VAE Decode"
+    }
+  },
+  "19:9": {
+    "inputs": {
+      "algorithm": "surface net",
+      "threshold": 0.5,
+      "voxel": [
+        "19:8",
+        0
+      ]
+    },
+    "class_type": "VoxelToMesh",
+    "_meta": {
+      "title": "Voxel to Mesh"
+    }
+  },
+  "19:13": {
+    "inputs": {
+      "crop": "center",
+      "clip_vision": [
+        "19:1",
+        1
+      ],
+      "image": [
+        "44",
+        0
+      ]
+    },
+    "class_type": "CLIPVisionEncode",
+    "_meta": {
+      "title": "CLIP Vision Encode"
+    }
+  },
+  "40": {
+    "inputs": {
+      "bg_removal_name": "birefnet.safetensors"
+    },
+    "class_type": "LoadBackgroundRemovalModel",
+    "_meta": {
+      "title": "Load Background Removal Model"
+    }
+  },
+  "41": {
+    "inputs": {
+      "value": 1024
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Render Resolution"
+    }
+  },
+  "43": {
+    "inputs": {
+      "bg_removal_model": [
+        "40",
+        0
+      ],
+      "image": [
+        "2",
+        0
+      ],
+      "resolution": 1024
+    },
+    "class_type": "RemoveBackground",
+    "_meta": {
+      "title": "Remove Background (Input)"
+    }
+  },
+  "44": {
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "pad_factor": 1.15,
+      "grow_mask": 0,
+      "background": "#ffffff",
+      "images": [
+        "2",
+        0
+      ],
+      "masks": [
+        "43",
+        0
+      ]
+    },
+    "class_type": "ImageCropToMask",
+    "_meta": {
+      "title": "Crop Foreground (Shadow-Free)"
+    }
+  },
+  "45": {
+    "inputs": {
+      "bg_removal_model": [
+        "40",
+        0
+      ],
+      "image": [
+        "44",
+        0
+      ],
+      "resolution": 1024
+    },
+    "class_type": "RemoveBackground",
+    "_meta": {
+      "title": "Remove Background (Cropped Mask)"
+    }
+  },
+  "50": {
+    "inputs": {
+      "value": 2048
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Texture Resolution"
+    }
+  },
+  "51": {
+    "inputs": {
+      "target_face_count": 25000,
+      "placement_mode": "midpoint",
+      "mesh": [
+        "96",
+        0
+      ]
+    },
+    "class_type": "DecimateMesh",
+    "_meta": {
+      "title": "Decimate Mesh"
+    }
+  },
+  "52": {
+    "inputs": {
+      "crease_angle": 180,
+      "mesh": [
+        "51",
+        0
+      ]
+    },
+    "class_type": "MeshSmoothNormals",
+    "_meta": {
+      "title": "Smooth Mesh Normals"
+    }
+  },
+  "53": {
+    "inputs": {
+      "segmenter": "pec",
+      "resolution": [
+        "50",
+        0
+      ],
+      "padding": 1,
+      "weld_distance": 0.0002,
+      "mesh": [
+        "52",
+        0
+      ]
+    },
+    "class_type": "UnwrapMesh",
+    "_meta": {
+      "title": "Unwrap Mesh UVs"
+    }
+  },
+  "60": {
+    "inputs": {
+      "unet_name": "flux-2-klein-base-9b_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load UltraTex Diffusion Model"
+    }
+  },
+  "61": {
+    "inputs": {
+      "model": [
+        "60",
+        0
+      ],
+      "selection": "sla",
+      "selection.keep_percent": 20.0,
+      "start_percent": 0.0,
+      "end_percent": 1.0,
+      "dense_blocks": "",
+      "min_tokens": 12288,
+      "extra_tokens": 256,
+      "sink_conditioning": "exact_kv_and_rows",
+      "verbose": false
+    },
+    "class_type": "BlockSparseAttention",
+    "_meta": {
+      "title": "Block Sparse Attention (SLA)"
+    }
+  },
+  "62": {
+    "inputs": {
+      "model": [
+        "61",
+        0
+      ],
+      "lora_name": "flux-2-klein-9b_distill_lora_avg_rank_345_bf16.safetensors",
+      "strength_model": 0.5
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Load Distill LoRA"
+    }
+  },
+  "63": {
+    "inputs": {
+      "model": [
+        "62",
+        0
+      ],
+      "lora_name": "ultratex_flux2_klein_9b_albedo_lora_bf16.safetensors",
+      "strength_model": 1.0
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Load UltraTex Albedo LoRA"
+    }
+  },
+  "64": {
+    "inputs": {
+      "model": [
+        "61",
+        0
+      ],
+      "lora_name": "ultratex_flux2_klein_9b_metallic_roughness_lora_bf16.safetensors",
+      "strength_model": 1.0
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Load UltraTex Metallic/Roughness LoRA"
+    }
+  },
+  "65": {
+    "inputs": {
+      "conditioning_name": "flux-2-klein-9b_empty_prompt.safetensors"
+    },
+    "class_type": "ConditioningLoader",
+    "_meta": {
+      "title": "Load Empty Prompt Conditioning"
+    }
+  },
+  "66": {
+    "inputs": {
+      "vae_name": "ultratex_flux2_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load UltraTex VAE"
+    }
+  },
+  "70": {
+    "inputs": {
+      "camera_info": [
+        "53",
+        0
+      ],
+      "count": 4,
+      "yaw": 360.0,
+      "pitch": 0.0,
+      "poles": "top and bottom",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0
+    },
+    "class_type": "CreateCameraOrbit",
+    "_meta": {
+      "title": "Create Camera Orbit (6 Views)"
+    }
+  },
+  "71": {
+    "inputs": {
+      "mesh": [
+        "53",
+        0
+      ],
+      "mode": "world normal",
+      "width": [
+        "41",
+        0
+      ],
+      "height": [
+        "41",
+        0
+      ],
+      "background": "#ffffff",
+      "camera_info": [
+        "70",
+        0
+      ]
+    },
+    "class_type": "RenderMesh",
+    "_meta": {
+      "title": "Render Mesh (World Normals)"
+    }
+  },
+  "72": {
+    "inputs": {
+      "conditioning": [
+        "65",
+        0
+      ],
+      "vae": [
+        "66",
+        0
+      ],
+      "normals": [
+        "71",
+        0
+      ],
+      "masks": [
+        "71",
+        1
+      ],
+      "reference": [
+        "44",
+        0
+      ],
+      "extra_views": "off",
+      "reference_mask": [
+        "45",
+        0
+      ]
+    },
+    "class_type": "UltraTexConditioning",
+    "_meta": {
+      "title": "UltraTex Conditioning"
+    }
+  },
+  "73": {
+    "inputs": {
+      "width": [
+        "41",
+        0
+      ],
+      "height": [
+        "41",
+        0
+      ],
+      "batch_size": 6
+    },
+    "class_type": "EmptyFlux2LatentImage",
+    "_meta": {
+      "title": "Empty Flux2 Latent (6 Views)"
+    }
+  },
+  "74": {
+    "inputs": {
+      "seed": 1,
+      "steps": 4,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "63",
+        0
+      ],
+      "positive": [
+        "72",
+        0
+      ],
+      "negative": [
+        "72",
+        0
+      ],
+      "latent_image": [
+        "73",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler (UltraTex Albedo)"
+    }
+  },
+  "75": {
+    "inputs": {
+      "samples": [
+        "74",
+        0
+      ],
+      "vae": [
+        "66",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode (Albedo)"
+    }
+  },
+  "76": {
+    "inputs": {
+      "mesh": [
+        "53",
+        0
+      ],
+      "images": [
+        "75",
+        0
+      ],
+      "camera_info": [
+        "70",
+        0
+      ],
+      "resolution": [
+        "50",
+        0
+      ],
+      "blend_exponent": 4.0,
+      "fill_unseen": true
+    },
+    "class_type": "BakeTextureFromViews",
+    "_meta": {
+      "title": "Bake Albedo From Views"
+    }
+  },
+  "77": {
+    "inputs": {
+      "seed": 4,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "64",
+        0
+      ],
+      "positive": [
+        "72",
+        0
+      ],
+      "negative": [
+        "72",
+        0
+      ],
+      "latent_image": [
+        "73",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler (UltraTex Metallic/Roughness)"
+    }
+  },
+  "78": {
+    "inputs": {
+      "samples": [
+        "77",
+        0
+      ],
+      "vae": [
+        "66",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode (Metallic/Roughness)"
+    }
+  },
+  "79": {
+    "inputs": {
+      "mesh": [
+        "53",
+        0
+      ],
+      "images": [
+        "78",
+        0
+      ],
+      "camera_info": [
+        "70",
+        0
+      ],
+      "resolution": [
+        "50",
+        0
+      ],
+      "blend_exponent": 4.0,
+      "fill_unseen": true
+    },
+    "class_type": "BakeTextureFromViews",
+    "_meta": {
+      "title": "Bake Metallic/Roughness From Views"
+    }
+  },
+  "80": {
+    "inputs": {
+      "image": [
+        "79",
+        0
+      ]
+    },
+    "class_type": "SplitImageChannels",
+    "_meta": {
+      "title": "Split Metallic/Roughness Channels"
+    }
+  },
+  "81": {
+    "inputs": {
+      "mesh": [
+        "53",
+        0
+      ],
+      "base_color": [
+        "76",
+        0
+      ],
+      "metallic": [
+        "80",
+        2
+      ],
+      "roughness": [
+        "80",
+        1
+      ]
+    },
+    "class_type": "ApplyTextureToMesh",
+    "_meta": {
+      "title": "Apply PBR Textures to Mesh"
+    }
+  },
+  "82": {
+    "inputs": {
+      "crease_angle": 180,
+      "mesh": [
+        "81",
+        0
+      ]
+    },
+    "class_type": "MeshSmoothNormals",
+    "_meta": {
+      "title": "Final Smooth Mesh Normals"
+    }
+  },
+  "90": {
+    "inputs": {
+      "transformer_name": "hi3d\\transformer_512\\model.safetensors",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "Hi3DTransformerLoader",
+    "_meta": {
+      "title": "Load Hi3D Transformer 512"
+    }
+  },
+  "91": {
+    "inputs": {
+      "transformer_name": "hi3d\\transformer_1024\\model.safetensors",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "Hi3DTransformerLoader",
+    "_meta": {
+      "title": "Load Hi3D Transformer 1024"
+    }
+  },
+  "92": {
+    "inputs": {
+      "vae_name": "hi3d\\model.safetensors",
+      "dtype": "fp16"
+    },
+    "class_type": "Hi3DVAELoader",
+    "_meta": {
+      "title": "Load Hi3D VAE"
+    }
+  },
+  "93": {
+    "inputs": {
+      "clip_name": "dinov2-large\\model.safetensors"
+    },
+    "class_type": "CLIPVisionLoader",
+    "_meta": {
+      "title": "Load DINOv2-Large"
+    }
+  },
+  "94": {
+    "inputs": {
+      "clip_name": "clip-vit-large-patch14\\model.safetensors"
+    },
+    "class_type": "CLIPVisionLoader",
+    "_meta": {
+      "title": "Load CLIP ViT-L/14"
+    }
+  },
+  "95": {
+    "inputs": {
+      "dino_model": [
+        "93",
+        0
+      ],
+      "clip_model": [
+        "94",
+        0
+      ],
+      "image": [
+        "44",
+        0
+      ],
+      "mask": [
+        "45",
+        0
+      ]
+    },
+    "class_type": "Hi3DConditioning",
+    "_meta": {
+      "title": "Hi3D Conditioning"
+    }
+  },
+  "96": {
+    "inputs": {
+      "transformer_512": [
+        "90",
+        0
+      ],
+      "transformer_1024": [
+        "91",
+        0
+      ],
+      "vae": [
+        "92",
+        0
+      ],
+      "conditioning": [
+        "95",
+        0
+      ],
+      "mesh": [
+        "19:9",
+        0
+      ],
+      "resolution": "1024",
+      "steps": 25,
+      "seed": 0,
+      "coarse_mesh_axes": "X/Z swapped (native Hunyuan3D VoxelToMesh)",
+      "output_frame": "match input",
+      "target_faces": 300000,
+      "remove_debris": 0.005,
+      "scheduler": "heun"
+    },
+    "class_type": "Hi3DRefineMesh",
+    "_meta": {
+      "title": "Hi3D Refine Mesh"
+    }
+  }
+}
