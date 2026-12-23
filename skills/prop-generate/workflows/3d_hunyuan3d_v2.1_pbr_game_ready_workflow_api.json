@@ -1,0 +1,914 @@
+{
+  "2": {
+    "inputs": {
+      "image": "ref_crate_braced.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.59"
+    }
+  },
+  "10": {
+    "inputs": {
+      "filename_prefix": "3d/hunyuan3d_pbr",
+      "image": "",
+      "mesh": [
+        "104",
+        0
+      ]
+    },
+    "class_type": "SaveGLB",
+    "_meta": {
+      "title": "Save 3D Model",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.59"
+    }
+  },
+  "33": {
+    "inputs": {
+      "images": [
+        "78:74",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "34": {
+    "inputs": {
+      "images": [
+        "78:73",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "35": {
+    "inputs": {
+      "mesh": [
+        "78:75",
+        0
+      ],
+      "base_color": [
+        "64",
+        0
+      ],
+      "metallic": [
+        "83",
+        2
+      ],
+      "roughness": [
+        "101",
+        0
+      ],
+      "occlusion": [
+        "78:74",
+        0
+      ],
+      "normal_map": [
+        "78:73",
+        0
+      ]
+    },
+    "class_type": "ApplyTextureToMesh",
+    "_meta": {
+      "title": "Apply Texture to Mesh"
+    }
+  },
+  "38": {
+    "inputs": {
+      "count": 4,
+      "yaw": 360.0,
+      "pitch": 0.0,
+      "poles": "top and bottom",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "camera_info": [
+        "78:75",
+        0
+      ]
+    },
+    "class_type": "CreateCameraOrbit",
+    "_meta": {
+      "title": "Create Camera Orbit"
+    }
+  },
+  "39": {
+    "inputs": {
+      "mode": "world normal",
+      "width": 1024,
+      "height": 1024,
+      "background": "#ffffff",
+      "mesh": [
+        "19:9",
+        0
+      ],
+      "camera_info": [
+        "38",
+        0
+      ]
+    },
+    "class_type": "RenderMesh",
+    "_meta": {
+      "title": "Render Mesh"
+    }
+  },
+  "49": {
+    "inputs": {
+      "extra_views": "off",
+      "conditioning": [
+        "50:47",
+        0
+      ],
+      "vae": [
+        "50:48",
+        0
+      ],
+      "normals": [
+        "39",
+        0
+      ],
+      "masks": [
+        "39",
+        1
+      ],
+      "reference": [
+        "107",
+        0
+      ],
+      "reference_mask": [
+        "108",
+        0
+      ]
+    },
+    "class_type": "UltraTexConditioning",
+    "_meta": {
+      "title": "UltraTex Conditioning"
+    }
+  },
+  "58": {
+    "inputs": {
+      "seed": 670348924214310,
+      "steps": 4,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0,
+      "model": [
+        "50:42",
+        0
+      ],
+      "positive": [
+        "49",
+        0
+      ],
+      "negative": [
+        "49",
+        0
+      ],
+      "latent_image": [
+        "59",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "59": {
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 6
+    },
+    "class_type": "EmptyFlux2LatentImage",
+    "_meta": {
+      "title": "Empty Flux 2 Latent"
+    }
+  },
+  "61": {
+    "inputs": {
+      "samples": [
+        "58",
+        0
+      ],
+      "vae": [
+        "50:48",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode (Albedo)"
+    }
+  },
+  "63": {
+    "inputs": {
+      "images": [
+        "61",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "64": {
+    "inputs": {
+      "resolution": 2048,
+      "blend_exponent": 4.0,
+      "fill_unseen": true,
+      "mesh": [
+        "78:75",
+        0
+      ],
+      "images": [
+        "61",
+        0
+      ],
+      "camera_info": [
+        "38",
+        0
+      ]
+    },
+    "class_type": "BakeTextureFromViews",
+    "_meta": {
+      "title": "Bake Albedo From Views"
+    }
+  },
+  "79": {
+    "inputs": {
+      "seed": 992162299615032,
+      "steps": 12,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0,
+      "model": [
+        "50:43",
+        0
+      ],
+      "positive": [
+        "49",
+        0
+      ],
+      "negative": [
+        "49",
+        0
+      ],
+      "latent_image": [
+        "59",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "80": {
+    "inputs": {
+      "samples": [
+        "79",
+        0
+      ],
+      "vae": [
+        "50:48",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode (Albedo)"
+    }
+  },
+  "82": {
+    "inputs": {
+      "resolution": 2048,
+      "blend_exponent": 4.0,
+      "fill_unseen": true,
+      "mesh": [
+        "78:75",
+        0
+      ],
+      "images": [
+        "80",
+        0
+      ],
+      "camera_info": [
+        "38",
+        0
+      ]
+    },
+    "class_type": "BakeTextureFromViews",
+    "_meta": {
+      "title": "Bake Metallic/Roughness From Views"
+    }
+  },
+  "83": {
+    "inputs": {
+      "image": [
+        "82",
+        0
+      ]
+    },
+    "class_type": "SplitImageChannels",
+    "_meta": {
+      "title": "Split Metallic/Roughness Channels"
+    }
+  },
+  "84": {
+    "inputs": {
+      "images": [
+        "80",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "85": {
+    "inputs": {
+      "images": [
+        "83",
+        1
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "50:42": {
+    "inputs": {
+      "lora_name": "ultratex_flux2_klein_9b_albedo_lora_bf16.safetensors",
+      "strength_model": 1.0,
+      "model": [
+        "50:44",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Load UltraTex Albedo LoRA"
+    }
+  },
+  "50:44": {
+    "inputs": {
+      "lora_name": "flux-2-klein-9b_distill_lora_avg_rank_345_bf16.safetensors",
+      "strength_model": 0.5,
+      "model": [
+        "50:45",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Load Distill LoRA"
+    }
+  },
+  "50:43": {
+    "inputs": {
+      "lora_name": "ultratex_flux2_klein_9b_metallic_roughness_lora_bf16.safetensors",
+      "strength_model": 1.0,
+      "model": [
+        "50:45",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Load UltraTex Metallic/Roughness LoRA"
+    }
+  },
+  "50:45": {
+    "inputs": {
+      "selection": "sla",
+      "selection.keep_percent": 20.0,
+      "start_percent": 0.0,
+      "end_percent": 1.0,
+      "dense_blocks": "",
+      "min_tokens": 12288,
+      "extra_tokens": 256,
+      "sink_conditioning": "exact_kv_and_rows",
+      "verbose": false,
+      "model": [
+        "50:46",
+        0
+      ]
+    },
+    "class_type": "BlockSparseAttention",
+    "_meta": {
+      "title": "Block Sparse Attention (SLA)"
+    }
+  },
+  "50:46": {
+    "inputs": {
+      "unet_name": "flux-2-klein-base-9b_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load UltraTex Diffusion Model"
+    }
+  },
+  "50:47": {
+    "inputs": {
+      "conditioning_name": "flux-2-klein-9b_empty_prompt.safetensors"
+    },
+    "class_type": "ConditioningLoader",
+    "_meta": {
+      "title": "Load Empty Prompt Conditioning"
+    }
+  },
+  "50:48": {
+    "inputs": {
+      "vae_name": "ultratex_flux2_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load UltraTex VAE"
+    }
+  },
+  "19:1": {
+    "inputs": {
+      "ckpt_name": "hunyuan_3d_v2.1.safetensors"
+    },
+    "class_type": "ImageOnlyCheckpointLoader",
+    "_meta": {
+      "title": "Load Checkpoint Image Only (img2vid model)",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.59"
+    }
+  },
+  "19:3": {
+    "inputs": {
+      "shift": 1.0,
+      "sampling": "flow",
+      "model": [
+        "19:1",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "ModelSamplingAuraFlow",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.59"
+    }
+  },
+  "19:13": {
+    "inputs": {
+      "crop": "center",
+      "clip_vision": [
+        "19:1",
+        1
+      ],
+      "image": [
+        "107",
+        0
+      ]
+    },
+    "class_type": "CLIPVisionEncode",
+    "_meta": {
+      "title": "CLIP Vision Encode",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.59"
+    }
+  },
+  "19:6": {
+    "inputs": {
+      "clip_vision_output": [
+        "19:13",
+        0
+      ]
+    },
+    "class_type": "Hunyuan3Dv2Conditioning",
+    "_meta": {
+      "title": "Hunyuan3Dv2Conditioning",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.59"
+    }
+  },
+  "19:4": {
+    "inputs": {
+      "resolution": 4096,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentHunyuan3Dv2",
+    "_meta": {
+      "title": "Empty Hunyuan 3D v2 Latent",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.59"
+    }
+  },
+  "19:7": {
+    "inputs": {
+      "seed": 25759517458149,
+      "steps": 30,
+      "cfg": 5.0,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1.0,
+      "model": [
+        "19:3",
+        0
+      ],
+      "positive": [
+        "19:6",
+        0
+      ],
+      "negative": [
+        "19:6",
+        1
+      ],
+      "latent_image": [
+        "19:4",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.59"
+    }
+  },
+  "19:8": {
+    "inputs": {
+      "num_chunks": 8000,
+      "octree_resolution": 256,
+      "samples": [
+        "19:7",
+        0
+      ],
+      "vae": [
+        "19:1",
+        2
+      ]
+    },
+    "class_type": "VAEDecodeHunyuan3D",
+    "_meta": {
+      "title": "Hunyuan 3D VAE Decode",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.59"
+    }
+  },
+  "19:9": {
+    "inputs": {
+      "algorithm": "surface net",
+      "threshold": 0.6,
+      "voxel": [
+        "19:8",
+        0
+      ]
+    },
+    "class_type": "VoxelToMesh",
+    "_meta": {
+      "title": "Voxel to Mesh",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.59"
+    }
+  },
+  "78:73": {
+    "inputs": {
+      "resolution": 2048,
+      "cage_distance": 0.08,
+      "ignore_backfaces": true,
+      "low_poly": [
+        "78:75",
+        0
+      ],
+      "high_poly": [
+        "19:9",
+        0
+      ]
+    },
+    "class_type": "BakeNormalMapFromMesh",
+    "_meta": {
+      "title": "Bake Normal Map from Mesh"
+    }
+  },
+  "78:74": {
+    "inputs": {
+      "resolution": 2048,
+      "samples": 64,
+      "max_distance": 0.5,
+      "strength": 1.0,
+      "bias": 0.01,
+      "low_poly": [
+        "78:75",
+        0
+      ],
+      "high_poly": [
+        "19:9",
+        0
+      ]
+    },
+    "class_type": "BakeAmbientOcclusion",
+    "_meta": {
+      "title": "Bake Ambient Occlusion"
+    }
+  },
+  "78:75": {
+    "inputs": {
+      "segmenter": "pec",
+      "resolution": 2048,
+      "padding": 1,
+      "weld_distance": 0.0001,
+      "mesh": [
+        "78:76",
+        0
+      ]
+    },
+    "class_type": "UnwrapMesh",
+    "_meta": {
+      "title": "Unwrap Mesh UVs"
+    }
+  },
+  "78:76": {
+    "inputs": {
+      "crease_angle": 180.0,
+      "mesh": [
+        "78:77",
+        0
+      ]
+    },
+    "class_type": "MeshSmoothNormals",
+    "_meta": {
+      "title": "Smooth Mesh Normals"
+    }
+  },
+  "78:77": {
+    "inputs": {
+      "target_face_count": 10000,
+      "placement_mode": "midpoint",
+      "mesh": [
+        "19:9",
+        0
+      ]
+    },
+    "class_type": "DecimateMesh",
+    "_meta": {
+      "title": "Decimate Mesh"
+    }
+  },
+  "90": {
+    "inputs": {
+      "channel": "green",
+      "image": [
+        "64",
+        0
+      ]
+    },
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "Albedo Luminance Mask"
+    }
+  },
+  "91": {
+    "inputs": {
+      "blur_radius": 21,
+      "sigma": 9.0,
+      "image": [
+        "90",
+        0
+      ]
+    },
+    "class_type": "ImageBlur",
+    "_meta": {
+      "title": "Local Mean Blur"
+    }
+  },
+  "92": {
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "operation": "subtract",
+      "destination": [
+        "91",
+        0
+      ],
+      "source": [
+        "90",
+        0
+      ]
+    },
+    "class_type": "MaskComposite",
+    "_meta": {
+      "title": "Cavity (Blur - Albedo)"
+    }
+  },
+  "93": {
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "operation": "add",
+      "destination": [
+        "92",
+        0
+      ],
+      "source": [
+        "92",
+        0
+      ]
+    },
+    "class_type": "MaskComposite",
+    "_meta": {
+      "title": "Boost Cavity 2x"
+    }
+  },
+  "94": {
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "operation": "add",
+      "destination": [
+        "93",
+        0
+      ],
+      "source": [
+        "93",
+        0
+      ]
+    },
+    "class_type": "MaskComposite",
+    "_meta": {
+      "title": "Boost Cavity 4x"
+    }
+  },
+  "95": {
+    "inputs": {
+      "channel": "red",
+      "image": [
+        "78:74",
+        0
+      ]
+    },
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "Baked AO Mask"
+    }
+  },
+  "96": {
+    "inputs": {
+      "mask": [
+        "95",
+        0
+      ]
+    },
+    "class_type": "InvertMask",
+    "_meta": {
+      "title": "Invert AO (Crevices = White)"
+    }
+  },
+  "97": {
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "operation": "add",
+      "destination": [
+        "96",
+        0
+      ],
+      "source": [
+        "94",
+        0
+      ]
+    },
+    "class_type": "MaskComposite",
+    "_meta": {
+      "title": "Combine AO + Cavity"
+    }
+  },
+  "98": {
+    "inputs": {
+      "mask": [
+        "97",
+        0
+      ]
+    },
+    "class_type": "MaskToImage",
+    "_meta": {
+      "title": "Crevice Mask -> Image"
+    }
+  },
+  "101": {
+    "inputs": {
+      "blend_factor": 0.92,
+      "blend_mode": "screen",
+      "image1": [
+        "83",
+        1
+      ],
+      "image2": [
+        "98",
+        0
+      ]
+    },
+    "class_type": "ImageBlend",
+    "_meta": {
+      "title": "Roughness + Micro-Crevices"
+    }
+  },
+  "103": {
+    "inputs": {
+      "images": [
+        "101",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Refined Roughness"
+    }
+  },
+  "104": {
+    "inputs": {
+      "crease_angle": 180.0,
+      "mesh": [
+        "35",
+        0
+      ]
+    },
+    "class_type": "MeshSmoothNormals",
+    "_meta": {
+      "title": "Smooth Normals (Export)"
+    }
+  },
+  "105": {
+    "inputs": {
+      "bg_removal_name": "birefnet.safetensors"
+    },
+    "class_type": "LoadBackgroundRemovalModel",
+    "_meta": {
+      "title": "Load BG Removal Model (BiRefNet)"
+    }
+  },
+  "106": {
+    "inputs": {
+      "resolution": 1024,
+      "bg_removal_model": [
+        "105",
+        0
+      ],
+      "image": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground",
+    "_meta": {
+      "title": "Remove Background (Initial)"
+    }
+  },
+  "107": {
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "pad_factor": 1.15,
+      "grow_mask": -2,
+      "background": "#ffffff",
+      "images": [
+        "2",
+        0
+      ],
+      "masks": [
+        "106",
+        0
+      ]
+    },
+    "class_type": "ImageCropToMask",
+    "_meta": {
+      "title": "Crop & Pad to 1K"
+    }
+  },
+  "108": {
+    "inputs": {
+      "resolution": 1024,
+      "bg_removal_model": [
+        "105",
+        0
+      ],
+      "image": [
+        "107",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground",
+    "_meta": {
+      "title": "Remove Background (Cropped Mask)"
+    }
+  }
+}

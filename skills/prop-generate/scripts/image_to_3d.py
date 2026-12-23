@@ -14,7 +14,7 @@ from pathlib import Path
 from comfy_client import exit_with_error, run_workflow
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_WORKFLOW = SKILL_DIR / "workflows" / "3d_pixal3d_trellis2_image_to_model_workflow_api.json"
+DEFAULT_WORKFLOW = SKILL_DIR / "workflows" / "3d_hunyuan3d_v2.1_pbr_game_ready_workflow_api.json"
 DEFAULT_OUTPUT = Path.cwd() / "output"
 MODEL_EXTS = {".glb", ".gltf", ".obj", ".fbx", ".stl", ".usdz", ".ply"}
 
